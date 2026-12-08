@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="uz" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Teleshop — 98+ original smartphones from Apple, Samsung, Xiaomi, Google Pixel, OnePlus, Nothing, Sony & more with instant Telegram ordering." />
+  <title>Teleshop — Premium Smartphone Store</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%233b82f6'/%3E%3Cstop offset='100%25' stop-color='%238b5cf6'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Crect x='21' y='12' width='22' height='40' rx='5' fill='none' stroke='%23fff' stroke-width='3.5'/%3E%3Ccircle cx='32' cy='45' r='2' fill='%23fff'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    (function () {
+      try {
+        var savedTheme = localStorage.getItem("teleshop_theme");
+        if (savedTheme === "light" || savedTheme === "dark") {
+          document.documentElement.setAttribute("data-theme", savedTheme);
+        }
+        var savedLang = localStorage.getItem("teleshop_lang");
+        if (savedLang === "uz" || savedLang === "en" || savedLang === "ru") {
+          document.documentElement.setAttribute("lang", savedLang);
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Sticky Responsive Navbar -->
+  <header class="navbar" id="navbar">
+    <div class="container navbar-inner">
+      <a href="#top" class="brand" aria-label="Teleshop Home">
+        <span class="brand-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="6" y="2" width="12" height="20" rx="3" />
+            <path d="M10 5h4" />
+            <circle cx="12" cy="18" r="1" fill="currentColor" />
+          </svg>
+        </span>
+        <span class="brand-text">Teleshop</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="#catalog" class="nav-link" data-i18n="navCatalog">Katalog</a>
+        <a href="#brands-section" class="nav-link" data-i18n="navBrands">Brendlar</a>
+        <button type="button" class="nav-link nav-link-btn" id="nav-orders-btn" data-i18n="navOrders">Buyurtmalar</button>
+        <button type="button" class="nav-link nav-link-btn" id="nav-register-btn" data-i18n="navRegister">Registratsiya</button>
+      </nav>
+
+      <div class="nav-actions">
+        <div class="lang-wrap">
+          <label for="lang-select" class="sr-only" data-i18n="langLabel">Til</label>
+          <select id="lang-select" class="lang-select" aria-label="Language">
+            <option value="uz">UZ · O'zbekcha</option>
+            <option value="en">EN · English</option>
+            <option value="ru">RU · Русский</option>
+          </select>
+        </div>
+
+        <button type="button" class="icon-btn" id="theme-toggle" aria-label="Toggle theme" title="Toggle Dark/Light Mode">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+          </svg>
+        </button>
+
+        <button type="button" class="auth-btn" id="auth-btn">
+          <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+            <circle cx="12" cy="7" r="4" />
+          </svg>
+          <span id="auth-btn-label" data-i18n="registerBtn">Registratsiya</span>
+        </button>
+
+        <button type="button" class="cart-btn" id="cart-btn" aria-label="Open Cart">
+          <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="9" cy="21" r="1" />
+            <circle cx="20" cy="21" r="1" />
+            <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6" />
+          </svg>
+          <span class="cart-label" data-i18n="cartBtn">Savat</span>
+          <span class="cart-badge" id="cart-count">0</span>
+        </button>
+
+        <button type="button" class="icon-btn mobile-menu-btn" id="mobile-menu-btn" aria-label="Menu" aria-expanded="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+            <path d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div class="mobile-nav" id="mobile-nav" hidden>
+      <div class="container mobile-nav-inner">
+        <a href="#catalog" class="mobile-nav-link" data-i18n="navCatalog">Katalog</a>
+        <a href="#brands-section" class="mobile-nav-link" data-i18n="navBrands">Brendlar</a>
+        <button type="button" class="mobile-nav-link" id="mobile-orders-btn" data-i18n="navOrders">Buyurtmalar</button>
+        <button type="button" class="mobile-nav-link" id="mobile-register-btn" data-i18n="navRegister">Registratsiya</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <span class="hero-pill" data-i18n="heroPill">Rasmiy kafolat · Tezkor Telegram buyurtma</span>
+          <h1 class="hero-title" data-i18n="heroTitle">Eng yangi flagman smartfonlar — bir joyda</h1>
+          <p class="hero-subtitle" data-i18n="heroSubtitle">
+            Apple, Samsung, Xiaomi, Google Pixel, OnePlus, Nothing va boshqa 98+ original model. Miqdorni tanlang va bir klikda Telegram orqali buyurtma bering.
+          </p>
+          <div class="hero-cta">
+            <a href="#catalog" class="btn btn-primary" data-i18n="heroExploreBtn">Katalogni ko'rish</a>
+            <button type="button" class="btn btn-outline" id="hero-register-btn" data-i18n="heroRegisterBtn">Ro'yxatdan o'tish</button>
+          </div>
+          <div class="hero-stats">
+            <div class="stat-item">
+              <strong class="stat-value" id="stat-models">98+</strong>
+              <span class="stat-label" data-i18n="statModels">Original modellar</span>
+            </div>
+            <div class="stat-item">
+              <strong class="stat-value">10</strong>
+              <span class="stat-label" data-i18n="statBrands">Top brendlar</span>
+            </div>
+            <div class="stat-item">
+              <strong class="stat-value">24/7</strong>
+              <span class="stat-label" data-i18n="statTelegram">Telegram Bot</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-showcase" aria-hidden="true">
+          <div class="showcase-card showcase-main">
+            <img src="assets/phones/iphone-16-pro-max.svg" alt="iPhone 16 Pro Max" />
+            <div class="showcase-meta">
+              <span class="showcase-tag">2025 Flagship</span>
+              <strong>iPhone 16 Pro Max</strong>
+              <span>$1,199</span>
+            </div>
+          </div>
+          <div class="showcase-card showcase-float-top">
+            <img src="assets/phones/galaxy-s25-ultra.svg" alt="Galaxy S25 Ultra" />
+            <div class="showcase-mini">
+              <strong>Galaxy S25 Ultra</strong>
+              <span>$1,299</span>
+            </div>
+          </div>
+          <div class="showcase-card showcase-float-bottom">
+            <img src="assets/phones/xiaomi-15-ultra.svg" alt="Xiaomi 15 Ultra" />
+            <div class="showcase-mini">
+              <strong>Xiaomi 15 Ultra</strong>
+              <span>$1,249</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Brands & Controls Section -->
+    <section class="catalog-section" id="catalog">
+      <div class="container">
+        <div class="section-header" id="brands-section">
+          <div>
+            <h2 class="section-title" data-i18n="catalogTitle">Smartfonlar katalogi</h2>
+            <p class="section-desc" data-i18n="catalogSubtitle">Har bir model uchun asl surat, xususiyatlar va tezkor buyurtma imkoniyati.</p>
+          </div>
+          <div class="results-pill" id="results-count">98 ta model</div>
+        </div>
+
+        <!-- Search, Highlight Filter & Sort Bar -->
+        <div class="controls-bar">
+          <div class="search-box">
+            <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <circle cx="11" cy="11" r="8" />
+              <path d="m21 21-4.3-4.3" />
+            </svg>
+            <input
+              type="search"
+              id="search-input"
+              class="search-input"
+              data-i18n-placeholder="searchPlaceholder"
+              placeholder="Model, brend yoki chip bo'yicha qidirish (masalan: iPhone 16, S25, Leica)..."
+              autocomplete="off"
+            />
+            <button type="button" class="clear-search-btn" id="clear-search" aria-label="Clear search" hidden>&times;</button>
+          </div>
+
+          <div class="select-group">
+            <select id="badge-filter" class="control-select" aria-label="Category highlight filter">
+              <option value="all" data-i18n="filterAllTags">Barcha toifalar</option>
+              <option value="new" data-i18n="tagNew">Yangi (New)</option>
+              <option value="bestseller" data-i18n="tagBestseller">Ommabop (Bestseller)</option>
+              <option value="flagship" data-i18n="tagFlagship">Flagman</option>
+              <option value="foldable" data-i18n="tagFoldable">Buklama (Foldable)</option>
+              <option value="gaming" data-i18n="tagGaming">O'yin uchun (Gaming)</option>
+              <option value="value" data-i18n="tagValue">Hamyonbop (Value)</option>
+            </select>
+
+            <select id="sort-select" class="control-select" aria-label="Sort products">
+              <option value="featured" data-i18n="sortFeatured">Saralash: Tavsiya etilgan</option>
+              <option value="price-asc" data-i18n="sortPriceAsc">Narx: Arzondan qimmatga</option>
+              <option value="price-desc" data-i18n="sortPriceDesc">Narx: Qimmatdan arzonga</option>
+              <option value="name-asc" data-i18n="sortNameAsc">Nomi: A → Z</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Brand Filter Pills -->
+        <div class="brands-bar" id="brands-bar" role="tablist" aria-label="Brands"></div>
+
+        <!-- Product Grid -->
+        <div class="product-grid" id="product-grid"></div>
+
+        <!-- Empty State -->
+        <div class="empty-state" id="empty-state" hidden>
+          <div class="empty-icon" aria-hidden="true">📱</div>
+          <h3 data-i18n="emptyTitle">Hech qanday smartfon topilmadi</h3>
+          <p data-i18n="emptyDesc">Qidiruv so'zini yoki brend filtrini o'zgartirib ko'ring.</p>
+          <button type="button" class="btn btn-primary" id="reset-filters-btn" data-i18n="resetFilters">Filtrlarni tozalash</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <span class="brand-text">Teleshop</span>
+        <p data-i18n="footerTagline">Zamonaviy smartfonlar do'koni — HTML5, CSS3, Vanilla JS + Telegram Bot.</p>
+      </div>
+      <div class="footer-links">
+        <a href="#catalog" data-i18n="navCatalog">Katalog</a>
+        <a href="#brands-section" data-i18n="navBrands">Brendlar</a>
+        <button type="button" class="footer-link-btn" id="footer-cart-btn" data-i18n="cartBtn">Savat</button>
+        <button type="button" class="footer-link-btn" id="footer-auth-btn" data-i18n="registerBtn">Registratsiya</button>
+      </div>
+      <p class="footer-copy">&copy; <span id="footer-year"></span> Teleshop. <span data-i18n="footerRights">Barcha huquqlar himoyalangan.</span></p>
+    </div>
+  </footer>
+
+  <!-- Backdrop for Drawer & Modals -->
+  <div class="backdrop" id="backdrop" hidden></div>
+
+  <!-- Cart & Telegram Order Drawer -->
+  <aside class="drawer" id="cart-drawer" role="dialog" aria-modal="true" aria-labelledby="cart-drawer-title" hidden>
+    <div class="drawer-header">
+      <h2 id="cart-drawer-title" data-i18n="drawerTitle">Buyurtma va Savat</h2>
+      <button type="button" class="icon-btn close-btn" id="close-cart-btn" aria-label="Close">&times;</button>
+    </div>
+
+    <div class="drawer-tabs">
+      <button type="button" class="drawer-tab active" id="tab-cart-btn" data-tab="cart" data-i18n="tabCart">Savat</button>
+      <button type="button" class="drawer-tab" id="tab-history-btn" data-tab="history" data-i18n="tabHistory">Buyurtmalar tarixi</button>
+    </div>
+
+    <div class="drawer-body" id="drawer-cart-panel">
+      <div id="cart-items-container" class="cart-items"></div>
+
+      <div id="cart-empty-msg" class="cart-empty" hidden>
+        <p data-i18n="cartEmpty">Savatingiz hozircha bo'sh. Katalogdan smartfon qo'shing.</p>
+      </div>
+
+      <div class="cart-summary" id="cart-summary">
+        <div class="summary-row">
+          <span data-i18n="subtotalLabel">Jami mahsulotlar:</span>
+          <strong id="cart-subtotal">$0</strong>
+        </div>
+        <div class="summary-row">
+          <span data-i18n="deliveryLabel">Yetkazib berish:</span>
+          <span class="free-badge" data-i18n="deliveryFree">Bepul</span>
+        </div>
+        <div class="summary-row summary-total">
+          <span data-i18n="totalLabel">Umumiy summa:</span>
+          <strong id="cart-total">$0</strong>
+        </div>
+      </div>
+
+      <form id="order-form" class="order-form" novalidate>
+        <div class="form-header-row">
+          <h3 data-i18n="customerDetailsTitle">Mijoz ma'lumotlari</h3>
+          <span class="signed-chip" id="order-user-chip" hidden></span>
+        </div>
+
+        <div class="field">
+          <label for="order-name" data-i18n="fieldName">Ism va familiya *</label>
+          <input type="text" id="order-name" required data-i18n-placeholder="placeholderName" placeholder="Masalan: Azizbek Karimov" />
+        </div>
+
+        <div class="field">
+          <label for="order-phone" data-i18n="fieldPhone">Telefon raqam *</label>
+          <input type="tel" id="order-phone" required data-i18n-placeholder="placeholderPhone" placeholder="+998 90 123 45 67" />
+        </div>
+
+        <div class="field">
+          <label for="order-address" data-i18n="fieldAddress">Manzil / Shahar *</label>
+          <input type="text" id="order-address" required data-i18n-placeholder="placeholderAddress" placeholder="Toshkent, Chilonzor tumani..." />
+        </div>
+
+        <div class="field">
+          <label for="order-payment" data-i18n="fieldPayment">To'lov turi</label>
+          <select id="order-payment">
+            <option value="cash" data-i18n="payCash">Naqd pul (yetkazib berilganda)</option>
+            <option value="card" data-i18n="payCard">Karta orqali (Click / Payme / Uzcard)</option>
+            <option value="pickup" data-i18n="payPickup">Do'kondan olib ketish</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="order-note" data-i18n="fieldNote">Izoh (ixtiyoriy)</label>
+          <textarea id="order-note" rows="2" data-i18n-placeholder="placeholderNote" placeholder="Rang istagi yoki qo'shimcha ma'lumot..."></textarea>
+        </div>
+
+        <div class="order-actions">
+          <button type="submit" class="btn btn-primary btn-block" id="submit-order-btn">
+            <span id="submit-order-text" data-i18n="sendOrderBtn">Telegramga buyurtma yuborish</span>
+          </button>
+          <button type="button" class="btn btn-ghost btn-block" id="clear-cart-btn" data-i18n="clearCartBtn">Savatni tozalash</button>
+        </div>
+      </form>
+    </div>
+
+    <div class="drawer-body" id="drawer-history-panel" hidden>
+      <div id="orders-history-list" class="orders-history-list"></div>
+    </div>
+  </aside>
+
+  <!-- Registration / Account Modal -->
+  <div class="modal" id="auth-modal" role="dialog" aria-modal="true" aria-labelledby="auth-modal-title" hidden>
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="auth-modal-title" data-i18n="authModalTitle">Registratsiya</h2>
+        <button type="button" class="icon-btn close-btn" id="close-auth-btn" aria-label="Close">&times;</button>
+      </div>
+
+      <div class="modal-body">
+        <!-- Active User View -->
+        <div id="auth-profile-view" hidden>
+          <div class="profile-card">
+            <div class="profile-avatar" id="profile-avatar">U</div>
+            <div class="profile-info">
+              <strong id="profile-name"></strong>
+              <span id="profile-phone"></span>
+              <span id="profile-email"></span>
+              <span id="profile-address"></span>
+            </div>
+          </div>
+          <p class="profile-hint" data-i18n="profileSavedHint">Sizning ma'lumotlaringiz buyurtma berishda avtomatik to'ldiriladi.</p>
+          <div class="profile-actions">
+            <button type="button" class="btn btn-outline" id="edit-profile-btn" data-i18n="editProfileBtn">Tahrirlash</button>
+            <button type="button" class="btn btn-danger" id="logout-btn" data-i18n="logoutBtn">Chiqish</button>
+          </div>
+        </div>
+
+        <!-- Registration Form -->
+        <form id="auth-form" class="order-form" novalidate>
+          <p class="modal-subtitle" data-i18n="authSubtitle">Tezkor buyurtma va shaxsiy profil uchun ro'yxatdan o'ting.</p>
+
+          <div class="field">
+            <label for="reg-name" data-i18n="fieldName">Ism va familiya *</label>
+            <input type="text" id="reg-name" required data-i18n-placeholder="placeholderName" placeholder="Masalan: Azizbek Karimov" />
+          </div>
+
+          <div class="field">
+            <label for="reg-phone" data-i18n="fieldPhone">Telefon raqam *</label>
+            <input type="tel" id="reg-phone" required data-i18n-placeholder="placeholderPhone" placeholder="+998 90 123 45 67" />
+          </div>
+
+          <div class="field">
+            <label for="reg-email" data-i18n="fieldEmail">Email *</label>
+            <input type="email" id="reg-email" required placeholder="azizbek@example.com" />
+          </div>
+
+          <div class="field">
+            <label for="reg-address" data-i18n="fieldAddress">Manzil / Shahar *</label>
+            <input type="text" id="reg-address" required data-i18n-placeholder="placeholderAddress" placeholder="Toshkent, Chilonzor tumani..." />
+          </div>
+
+          <div class="field">
+            <label for="reg-password" data-i18n="fieldPassword">Parol (kamida 6 belgi) *</label>
+            <input type="password" id="reg-password" minlength="6" required placeholder="••••••" />
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-block" data-i18n="saveAccountBtn">Ro'yxatdan o'tish</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Product Quick-View Modal -->
+  <div class="modal" id="product-modal" role="dialog" aria-modal="true" aria-labelledby="pm-title" hidden>
+    <div class="modal-card modal-card-lg">
+      <div class="modal-header">
+        <span class="pm-brand-badge" id="pm-brand">Brand</span>
+        <button type="button" class="icon-btn close-btn" id="close-product-btn" aria-label="Close">&times;</button>
+      </div>
+      <div class="modal-body pm-grid">
+        <div class="pm-media">
+          <img id="pm-image" src="" alt="" />
+        </div>
+        <div class="pm-details">
+          <h2 id="pm-title">Phone Model</h2>
+          <div class="pm-price-row">
+            <strong class="pm-price" id="pm-price">$0</strong>
+            <span class="storage-pill" id="pm-storage">256GB</span>
+            <span class="storage-pill" id="pm-ram">12GB RAM</span>
+          </div>
+          <p class="pm-desc" id="pm-desc"></p>
+          <dl class="specs-list">
+            <div><dt data-i18n="specChip">Protsessor</dt><dd id="pm-chip"></dd></div>
+            <div><dt data-i18n="specDisplay">Ekran</dt><dd id="pm-display"></dd></div>
+            <div><dt data-i18n="specCamera">Kamera</dt><dd id="pm-camera"></dd></div>
+            <div><dt data-i18n="specBattery">Batareya</dt><dd id="pm-battery"></dd></div>
+          </dl>
+          <div class="pm-actions">
+            <div class="qty-control">
+              <button type="button" class="qty-btn" id="pm-qty-dec" aria-label="Decrease quantity">&minus;</button>
+              <span class="qty-val" id="pm-qty-val">1</span>
+              <button type="button" class="qty-btn" id="pm-qty-inc" aria-label="Increase quantity">+</button>
+            </div>
+            <button type="button" class="btn btn-primary" id="pm-add-btn" data-i18n="addToCart">Savatga qo'shish</button>
+            <button type="button" class="btn btn-outline" id="pm-buy-now-btn" data-i18n="quickOrder">Tezkor buyurtma</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div class="toast-container" id="toast-container" aria-live="polite"></div>
+
+  <script src="products.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
